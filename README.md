@@ -32,3 +32,4 @@ src/app/                    pages (home, projects/nbody)
 src/components/nbody/       replay viewer (three.js), live sandbox (canvas), energy plot
 src/lib/nbody/              data loading, sandbox physics
 ```
+# Portfolio-sim
