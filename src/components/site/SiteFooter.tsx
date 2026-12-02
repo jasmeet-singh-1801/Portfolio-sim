@@ -22,7 +22,7 @@ export default function SiteFooter() {
           </a>
           <span className="text-xs">Berlin</span>
         </div>
-        <p className="w-full text-xs text-faint">Every simulation on this site was computed with the code in the linked repositories.</p>
+        <p className="w-full text-xs text-faint">The N-body runs were computed with the Python code on GitHub; the other simulations run in your browser.</p>
       </div>
     </footer>
   );

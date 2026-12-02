@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { isLight } from "@/lib/theme";
 
 import { GrayScott, PATTERNS } from "@/lib/turing";
+import { isLight } from "@/lib/theme";
 
 const N = 200;
 

@@ -54,10 +54,10 @@ export function formatTime(t: number, dayPerUnit: number | null): string {
 }
 
 /** Distinct bright colours; a dominant mass (star) is gold. Same palette as the Python animation. */
-export const PALETTE = ["#ffd166", "#4cc9f0", "#f72585", "#80ed99", "#ff9f1c", "#b388ff",
+const PALETTE = ["#ffd166", "#4cc9f0", "#f72585", "#80ed99", "#ff9f1c", "#b388ff",
   "#90e0ef", "#e9ff70", "#ff6b6b", "#c0fdfb", "#f4a261", "#cdb4db", "#ffafcc", "#a8dadc", "#e76f51"];
 /** The same hues, darker, for a white background (light theme) */
-export const LIGHT_PALETTE = ["#d97706", "#0284c7", "#db2777", "#16a34a", "#ea580c", "#7c3aed",
+const LIGHT_PALETTE = ["#d97706", "#0284c7", "#db2777", "#16a34a", "#ea580c", "#7c3aed",
   "#0891b2", "#65a30d", "#dc2626", "#0d9488", "#c2410c", "#9333ea", "#e11d48", "#0f766e", "#b45309"];
 
 /** a PALETTE colour in the current theme */

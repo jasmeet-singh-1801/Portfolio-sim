@@ -3,6 +3,10 @@
 My portfolio site: simulations of physical systems, each one running in the browser. Built with Next.js,
 TypeScript, Tailwind and three.js, with a dark and a light theme.
 
+The site is for anyone looking at my work. The code is meant as a reference for running small simulations in
+the browser: canvas render loops, three.js replays of precomputed data, and results that come straight from
+the simulation repositories.
+
 | Page | What it shows |
 | --- | --- |
 | `/projects/nbody` | Gravitational N-body simulation: runs computed in Python and replayed in 3D, a live sandbox that compares integrators, the report's figures and the solar system stability study |
@@ -13,14 +17,20 @@ TypeScript, Tailwind and three.js, with a dark and a light theme.
 
 ## Development
 
-Needs Node.js 20 or newer.
+Needs Node.js 20 or newer. No environment variables or other configuration are needed.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 npm run lint
+npx tsc --noEmit   # type check
 npm run build && npm start
 ```
+
+`npm run build` prerenders every page as static content (`/`, `/projects/nbody`,
+`/projects/nbody/validation`, `/projects/turing`, `/projects/fluid`, `/projects/md`).
+
+`next dev` writes an `AGENTS.md` with notes for coding assistants; it is ignored by git.
 
 ## Data from the simulation repositories
 
@@ -64,3 +74,12 @@ public/thumbs/              project card images (light/ for the light theme)
 
 A new project needs an entry in `src/lib/projects.ts`, a page in `src/app/projects/<slug>/` and two
 thumbnails in `public/thumbs/`.
+
+## Contributing and contact
+
+Corrections and questions are welcome as GitHub issues. Run `npm run lint` and `npm run build` before a
+pull request.
+
+## License
+
+No license has been chosen yet, so the code may be read but not reused without permission.

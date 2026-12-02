@@ -371,7 +371,7 @@ export default function ReplayViewer({ thumbs }: { thumbs: Thumb[] }) {
             <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm">
               <div>
                 <p className="text-bad">Could not load the data ({error}).</p>
-                <p className="mt-1 text-muted">Is the site still running? Other runs are not affected.</p>
+                <p className="mt-1 text-muted">Check the connection; other runs are not affected.</p>
                 <button onClick={retry} className="mt-3 rounded-md bg-panel px-3 py-1.5 hover:bg-line">Try again</button>
               </div>
             </div>

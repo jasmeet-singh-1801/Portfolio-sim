@@ -295,7 +295,7 @@ export default function Sandbox() {
     const [wx, wy] = toWorld(c, d.sx, d.sy);
     const [ex, ey] = toWorld(c, d.x, d.y);
     // a click gives a circular orbit, a drag the velocity of the dragged arrow
-    const [vx, vy] = Math.hypot(d.x - d.sx, d.y - d.sy) < 6 ? a.circularVelocity(wx, wy) : [ex - wx, ey - wy];
+    const [vx, vy] = Math.hypot(d.x - d.sx, d.y - d.sy) < 6 * devicePixelRatio ? a.circularVelocity(wx, wy) : [ex - wx, ey - wy];
     a.add(wx, wy, vx, vy, 1e-3);
     // the comparison run gets the same planet, and both errors count from the new state
     if (b) b.add(wx, wy, vx, vy, 1e-3);

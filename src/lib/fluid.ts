@@ -2,7 +2,7 @@
  * 2D incompressible fluid in a box (Stam 1999, "Stable fluids"): forces, pressure projection,
  * semi-Lagrangian advection, projection again. Advection follows the flow backwards and interpolates,
  * so it is stable for any time step (at the price of numerical diffusion). The projection solves the
- * Poisson equation for the pressure with Gauss-Seidel sweeps and removes the divergent part of the
+ * Poisson equation for the pressure with over-relaxed Gauss-Seidel (SOR) and removes the divergent part of the
  * velocity, so mass is conserved. Walls: no flow through them.
  * Optional temperature with buoyancy (Boussinesq): hot bottom wall, cold top wall (Rayleigh-Benard).
  */

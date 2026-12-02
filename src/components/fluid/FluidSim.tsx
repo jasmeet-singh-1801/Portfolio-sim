@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { isLight } from "@/lib/theme";
 
 import { Fluid } from "@/lib/fluid";
+import { isLight } from "@/lib/theme";
 
 const N = 96;
 const DT = 0.02;

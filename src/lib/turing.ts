@@ -6,8 +6,8 @@
  * slowly than u (Dv = Du / 2), small bumps of v grow into a pattern (Turing instability).
  * Explicit Euler, dt = 1, 9-point Laplacian (weights 0.2 edges, 0.05 corners, -1 centre): stable for Du <= 1.
  */
-export const DU = 1.0;
-export const DV = 0.5;
+const DU = 1.0;
+const DV = 0.5;
 
 export type Pattern = { label: string; F: number; k: number };
 

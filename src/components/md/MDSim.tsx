@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { isLight } from "@/lib/theme";
 
 import { LJSystem } from "@/lib/md";
+import { isLight } from "@/lib/theme";
 
 const N = 400;
 const BOX = 36.5;

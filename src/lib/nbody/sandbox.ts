@@ -126,7 +126,7 @@ export class System {
   }
 }
 
-export type Preset = { label: string; view: number; dt: number; build: (s: System) => void };
+type Preset = { label: string; view: number; dt: number; build: (s: System) => void };
 
 export const PRESETS: Record<string, Preset> = {
   planets: {

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { isLight } from "@/lib/theme";
+
 const PARTICLES = 900;
 // planets on tilted orbits: semi-major axis (disk radii), tilt of the orbit plane, rotation in the sky, colour
 const PLANETS = [
@@ -29,11 +31,7 @@ export default function HeroDisk() {
       phi[k] = (k % 2) * Math.PI + 2.5 * Math.log(r[k]) + 1.6 * (Math.random() - 0.5);
     }
     const angle = PLANETS.map((_, i) => i * 1.7);
-    let light = document.documentElement.dataset.theme === "light";
-    const observer = new MutationObserver(() => {
-      light = document.documentElement.dataset.theme === "light";
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    let light = isLight();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const glow = (x: number, y: number, size: number, [R, G, B]: number[]) => {
@@ -53,6 +51,7 @@ export default function HeroDisk() {
     const loop = (now: number) => {
       const dt = reduce ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now;
+      light = isLight();
       const rect = c.getBoundingClientRect();
       const dpr = devicePixelRatio;
       const w = Math.round(rect.width * dpr);
@@ -98,10 +97,7 @@ export default function HeroDisk() {
       id = requestAnimationFrame(loop);
     };
     id = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(id);
-      observer.disconnect();
-    };
+    return () => cancelAnimationFrame(id);
   }, []);
 
   return <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full" />;

@@ -4,7 +4,7 @@
  * with minimum image, cell list (only neighbouring cells are searched, O(N) per step), Berendsen
  * thermostat: velocities are rescaled a little each step so that T relaxes to the target in time tau.
  */
-export const RC = 2.5;
+const RC = 2.5;
 const RC2 = RC * RC;
 const U_SHIFT = 4 * (RC ** -12 - RC ** -6);
 
@@ -27,7 +27,9 @@ export class LJSystem {
     this.vy = new Float64Array(n);
     this.fx = new Float64Array(n);
     this.fy = new Float64Array(n);
-    this.nc = Math.max(3, Math.floor(box / RC));
+    // cells must be at least r_c wide, and 3 per side so the periodic neighbours are distinct
+    if (box < 3 * RC) throw new Error(`box ${box} is smaller than 3 r_c`);
+    this.nc = Math.floor(box / RC);
     this.cells = new Int32Array(this.nc * this.nc);
     this.next = new Int32Array(n);
   }
