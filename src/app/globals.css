@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* light: utilities that apply when the light theme is on */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* dark theme (default); .dark-scope keeps simulation views and their overlays dark in both themes */
+:root,
+.dark-scope {
+  --bg: #0b0f14;
+  --surface: #11161f;
+  --panel: #1a1f2b;
+  --line: #262d3d;
+  --line-strong: #3a4256;
+  --fg: #e5e9f0;
+  --fg-2: #c8d0dd;
+  --muted: #94a3bb;
+  --faint: #6b7690;
+  --accent: #a78bfa;
+  --indigo: #6366f1;
+  --gold: #f59e0b;
+  --ok: #6ee7b7;
+  --warn: #fcd34d;
+  --bad: #fda4af;
+  --space: #0b0d17;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --panel: #eceef5;
+  --line: #e0e3ec;
+  --line-strong: #c5cbd9;
+  --fg: #111827;
+  --fg-2: #2b3346;
+  --muted: #536079;
+  --faint: #7b859b;
+  --accent: #6d4fe0;
+  --indigo: #4f46e5;
+  --gold: #b45309;
+  --ok: #047857;
+  --warn: #92400e;
+  --bad: #be123c;
+  --space: #ffffff;
+  color-scheme: light;
+}
+
+/* after the light rule, so a dark scope inside the light page stays dark */
+.dark-scope {
+  --bg: #0b0f14;
+  --surface: #11161f;
+  --panel: #1a1f2b;
+  --line: #262d3d;
+  --line-strong: #3a4256;
+  --fg: #e5e9f0;
+  --fg-2: #c8d0dd;
+  --muted: #94a3bb;
+  --faint: #6b7690;
+  --accent: #a78bfa;
+  --gold: #f59e0b;
+  --space: #0b0d17;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-indigo: var(--indigo);
+  --color-gold: var(--gold);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-space: var(--space); /* background of the simulation views */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@utility accent-gradient {
+  background-image: linear-gradient(90deg, #8b7cf6, #b79cff 55%, #7c9cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-button {
+  background-image: linear-gradient(90deg, #fde7c4, #c7b8ff);
+  color: #14121f;
+}
