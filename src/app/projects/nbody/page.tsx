@@ -132,7 +132,7 @@ export default async function NBodyPage() {
         <h2 className="text-3xl">What is inside</h2>
         <dl className="mt-5 grid gap-5 sm:grid-cols-2">
           {built.map(([title, text]) => (
-            <div key={title} className="rounded-xl border border-line p-5">
+            <div key={title} className="lift rounded-xl border border-line bg-surface/40 p-5 hover:border-accent/40">
               <dt className="font-medium">{title}</dt>
               <dd className="mt-2 text-sm text-muted">{text}</dd>
             </div>

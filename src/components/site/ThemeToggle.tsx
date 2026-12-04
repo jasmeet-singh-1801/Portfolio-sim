@@ -5,14 +5,28 @@
  * the layout; the knob's position comes from CSS, so server and client render the same markup.
  */
 export default function ThemeToggle() {
-  const toggle = () => {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // private mode: the choice holds until the page is closed
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // private mode: the choice holds until the page is closed
+      }
+    };
+    // the new theme spreads in a circle from the toggle (globals.css, theme-circle); without the
+    // View Transitions API, or with reduced motion, it switches at once
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
     }
+    const r = e.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--tx", `${r.left + r.width / 2}px`);
+    root.style.setProperty("--ty", `${r.top + r.height / 2}px`);
+    document.startViewTransition(apply);
   };
   return (
     <button onClick={toggle} aria-label="Switch between light and dark theme" title="Light / dark"

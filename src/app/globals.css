@@ -22,26 +22,40 @@
   --warn: #fcd34d;
   --bad: #fda4af;
   --space: #0b0d17;
+  /* chart series, fixed order; validated for colour-vision deficiency on --surface in each theme */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
   color-scheme: dark;
 }
 
+/* light: warm paper tones instead of white (less glare), darker text for more contrast:
+   text on --bg: fg 14:1, fg-2 11:1, muted 7:1, faint 4.8:1 */
 [data-theme="light"] {
-  --bg: #f6f7fb;
-  --surface: #ffffff;
-  --panel: #eceef5;
-  --line: #e0e3ec;
-  --line-strong: #c5cbd9;
-  --fg: #111827;
-  --fg-2: #2b3346;
-  --muted: #536079;
-  --faint: #7b859b;
-  --accent: #6d4fe0;
-  --indigo: #4f46e5;
-  --gold: #b45309;
-  --ok: #047857;
-  --warn: #92400e;
-  --bad: #be123c;
-  --space: #ffffff;
+  --bg: #e6e0d6;
+  --surface: #f0ebe3;
+  --panel: #ddd6ca;
+  --line: #d0c8ba;
+  --line-strong: #aea493;
+  --fg: #1a150e;
+  --fg-2: #2e271d;
+  --muted: #4b4336;
+  --faint: #685e4f;
+  --accent: #5a3dcc;
+  --indigo: #4338ca;
+  --gold: #94450a;
+  --ok: #0b5e44;
+  --warn: #7a3608;
+  --bad: #a3122e;
+  --space: #ece6dc;
+  /* chart series, darker steps of the same hues: 3:1 against --surface, colour-vision checked */
+  --series-1: #1f6fcc;
+  --series-2: #d95a1a;
+  --series-3: #008f73;
+  --series-4: #b87a00;
+  --series-5: #d2477f;
   color-scheme: light;
 }
 
@@ -116,4 +130,91 @@ body {
 @utility gold-button {
   background-image: linear-gradient(90deg, #fde7c4, #c7b8ff);
   color: #14121f;
+}
+
+/* white figures and thumbnails toned down to the light background */
+[data-theme="light"] main img {
+  filter: brightness(0.94) sepia(0.08);
+}
+
+[data-theme="light"] .accent-gradient {
+  background-image: linear-gradient(90deg, #4c32c4, #7a4fd8 55%, #3d5bd6);
+}
+
+/* ---------- motion ---------- */
+
+/* each page rises in when it is opened (app/template.tsx re-mounts on navigation) */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* sections slide in as they scroll into view (scroll-driven, no script; browsers without it show them as is) */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(36px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  main section:not(:first-child),
+  main figure {
+    animation: reveal linear both;
+    animation-timeline: view();
+    /* done once the top is 220 px into view, whatever the section's height: a transformed section would
+       hold the simulations' full-screen view (position: fixed) inside it */
+    animation-range: entry 0px entry 220px;
+  }
+}
+
+/* the hero text: lines one after another */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise > *:nth-child(2) { animation-delay: 0.12s; }
+.rise > *:nth-child(3) { animation-delay: 0.24s; }
+.rise > *:nth-child(4) { animation-delay: 0.36s; }
+.rise > *:nth-child(5) { animation-delay: 0.48s; }
+
+/* cards lift a little under the pointer */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.25s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* theme switch: the new theme spreads in a circle from the toggle (ThemeToggle sets --tx, --ty) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-circle 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-circle {
+  from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0%)); }
+  to { clip-path: circle(150vmax at var(--tx, 100%) var(--ty, 0%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .rise > *,
+  main section,
+  main figure,
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
 }

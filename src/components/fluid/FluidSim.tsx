@@ -13,7 +13,7 @@ type Mode = "dye" | "convection";
 
 function dyeColour(d: number, light: boolean): [number, number, number] {
   const t = Math.min(1, d);
-  if (light) return [250 - 238 * t, 251 - 150 * t, 253 - 60 * t];
+  if (light) return [236 - 224 * t, 230 - 129 * t, 220 - 27 * t];
   return [10 + 80 * t, 14 + 200 * t, 30 + 225 * t];
 }
 

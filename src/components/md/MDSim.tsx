@@ -48,7 +48,7 @@ export default function MDSim() {
         c.height = h;
       }
       const light = isLight();
-      ctx.fillStyle = light ? "#ffffff" : "#0b0d17";
+      ctx.fillStyle = light ? "#ece6dc" : "#0b0d17";
       ctx.fillRect(0, 0, c.width, c.height);
       const side = Math.min(c.width, c.height);
       const ox = (c.width - side) / 2;

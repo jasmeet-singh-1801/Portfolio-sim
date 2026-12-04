@@ -31,9 +31,9 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "md",
-    title: "Molecular dynamics",
-    short: "Particles with Lennard-Jones forces in a periodic box: change the temperature and watch a crystal melt and evaporate.",
-    tags: ["Lennard-Jones", "velocity Verlet", "periodic boundaries"],
-    status: "demo",
+    title: "Molecular dynamics of liquid water",
+    short: "Flexible water from scratch with particle-mesh Ewald electrostatics, checked property by property against the published SPC/Fw model.",
+    tags: ["Python", "Numba", "PME", "SPC/Fw water", "three.js"],
+    status: "project",
   },
 ];

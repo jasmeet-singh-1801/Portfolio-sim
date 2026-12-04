@@ -65,7 +65,7 @@ export default function Home() {
         <HeroDisk />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg via-bg/75 to-transparent md:via-bg/40" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg to-transparent" />
-        <div className="relative max-w-2xl">
+        <div className="rise relative max-w-2xl">
           <p className="eyebrow">Computational sciences · Numerical methods · Web</p>
           <h1 className="mt-6 text-5xl leading-[1.04] sm:text-6xl md:text-7xl">
             Simulations of physical systems.
@@ -105,7 +105,7 @@ export default function Home() {
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {PROJECTS.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`}
-                  className="group grid overflow-hidden rounded-2xl border border-line bg-surface transition hover:border-accent/50 sm:grid-cols-[1fr_1.05fr]">
+                  className="lift group grid overflow-hidden rounded-2xl border border-line bg-surface hover:border-accent/50 sm:grid-cols-[1fr_1.05fr]">
               <div className="relative aspect-[4/3] bg-space sm:aspect-auto">
                 <Image src={`/thumbs/${p.slug}.png`} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                        className="object-cover transition duration-500 group-hover:scale-[1.03] light:hidden" />
@@ -143,8 +143,8 @@ export default function Home() {
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {SKILLS.map(([icon, label]) => (
-            <li key={label} className="flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-3 py-5 text-center text-sm text-fg-2">
-              <svg viewBox="0 0 24 24" className="h-7 w-7 text-accent" fill="none" stroke="currentColor" strokeWidth="1.4"
+            <li key={label} className="lift group flex flex-col items-center gap-3 rounded-xl border border-line bg-surface px-3 py-5 text-center text-sm text-fg-2 hover:border-accent/50">
+              <svg viewBox="0 0 24 24" className="h-7 w-7 text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" fill="none" stroke="currentColor" strokeWidth="1.4"
                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {ICONS[icon]}
               </svg>

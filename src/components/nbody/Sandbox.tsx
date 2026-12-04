@@ -209,7 +209,7 @@ export default function Sandbox() {
         settings.current.clear = false;
       }
       // fading trails: cover the last picture with a translucent background
-      ctx.fillStyle = light ? "rgba(255, 255, 255, 0.12)" : "rgba(11, 13, 23, 0.12)";
+      ctx.fillStyle = light ? "rgba(236, 230, 220, 0.12)" : "rgba(11, 13, 23, 0.12)";
       ctx.fillRect(0, 0, c.width, c.height);
       const sc = scale(c);
       const dpr = devicePixelRatio;

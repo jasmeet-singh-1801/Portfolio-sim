@@ -10,7 +10,7 @@ const N = 200;
 /** v in [0, 0.4] -> dark blue, teal, warm white */
 function colour(v: number, light: boolean): [number, number, number] {
   const t = Math.min(1, Math.max(0, v / 0.4));
-  if (light) return [248 - 205 * Math.sqrt(t), 249 - 190 * t, 252 - 120 * t * t];
+  if (light) return [236 - 193 * Math.sqrt(t), 230 - 171 * t, 220 - 88 * t * t];
   return [12 + 240 * t * t, 18 + 200 * t, 40 + 170 * Math.sqrt(t)];
 }
 

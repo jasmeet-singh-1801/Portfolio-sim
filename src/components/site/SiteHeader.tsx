@@ -21,8 +21,9 @@ export default function SiteHeader() {
       <nav className="order-3 flex w-full flex-wrap gap-x-7 gap-y-1 text-sm md:order-none md:w-auto">
         {NAV.map((n) => (
           <Link key={n.href} href={n.href}
-                className={`border-b py-1 transition-colors ${active(n.href) ? "border-gold text-fg" : "border-transparent text-muted hover:text-fg"}`}>
+                className={`group relative py-1 transition-colors ${active(n.href) ? "text-fg" : "text-muted hover:text-fg"}`}>
             {n.label}
+            <span className={`absolute inset-x-0 -bottom-px h-px origin-center bg-gold transition-transform duration-300 ${active(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
           </Link>
         ))}
       </nav>
